@@ -1,6 +1,6 @@
 # weewx-airlink change history
 
-## 4.2 11/01/2026
+## 4.2 12/15/2026
 - The sample report ships in Danish, Italian, Norwegian (Bokmål) and
   Swedish, as well as German, French, Dutch and Spanish: set `lang = da`,
   `it`, `no` or `sv` on the report.  The Italian and Norwegian plot-period
@@ -11,16 +11,18 @@
   archive record averages them; had a proxy served the fraction, every
   record it backfilled would have been dropped as not sane.  Any field read
   as a decimal now also takes a whole number, and a true/false value is
-  never accepted as a number.  A reading carrying NaN, Infinity or a
-  number too large to hold in any number field, or a PM concentration
-  beyond 1,000,000 µg/m³ either way from zero, is now rejected as not
-  sane; the AQI calculation used to raise on each.
+  never accepted as a number.  A reading carrying NaN or Infinity in any
+  number field, a number too large to hold in a decimal field, or a PM
+  concentration beyond 1,000,000 µg/m³ either way from zero, is now rejected
+  as not sane; the AQI calculation used to raise on each.
 - On WeeWX 5, the AQI's averages, lows and peaks are computed from pm2_5
   again: the sample report's day tiles and hourly strip, and the week,
   month and year AQI plots.  WeeWX's own generic code had been answering
   first, averaging the AQI of each record rather than taking the AQI of
-  the average pm2_5, and comparing colors as plain numbers, so a Very
-  Unhealthy day could show a yellow peak swatch.  The extension now
+  the average pm2_5, and comparing and averaging colors as plain numbers.
+  An hour with both green and yellow readings could come out nearly black in
+  the hourly strip (issue #11), and a Very Unhealthy day could show a yellow
+  peak swatch.  The extension now
   registers its AQI ahead of WeeWX's, as weewx-purple has since 3.9, which
   also lets those aggregates use the daily summaries instead of reading
   every record.  WeeWX 4 was not affected.
